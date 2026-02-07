@@ -21,34 +21,52 @@ const SpecializationCard = ({ specialization, onToggleSubscription }: Specializa
     onToggleSubscription?.(specialization.id);
   };
 
-  const getCategoryColor = () => {
-    const categoryMap: Record<string, string> = {
-      'onkologia': 'bg-red-600 text-white',
-      'kardiologia': 'bg-slate-100 text-slate-700 border border-slate-200',
-      'neurologia': 'bg-slate-100 text-slate-700 border border-slate-200',
-      'diabetologia': 'bg-sky-100 text-sky-700',
-      'psychiatria': 'bg-purple-100 text-purple-700',
-      'anestezjologia': 'bg-amber-100 text-amber-700',
+  const getCategoryStyle = () => {
+    // Use the hex color from specialization.colors.primary for onkologia
+    // For others, use neutral colors
+    if (specialization.id === 'onkologia') {
+      return {
+        backgroundColor: specialization.colors.primary,
+        color: '#FFFFFF',
+        border: 'none'
+      };
+    }
+    
+    // Different style for subscribed specializations
+    if (isSubscribed) {
+      return {
+        backgroundColor: '#F5F5F5',
+        color: '#404040',
+        border: '1px solid #E5E5E5'
+      };
+    }
+    
+    return {
+      backgroundColor: '#FAFAFA',
+      color: '#737373',
+      border: '1px solid #E5E5E5'
     };
-    return categoryMap[specialization.id] || 'bg-slate-100 text-slate-700 border border-slate-200';
   };
 
   return (
     <Link to={`/specialization/${specialization.id}`} className="group block">
-      <Card className="h-full border border-slate-200 rounded-lg shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200 overflow-hidden">
+      <Card className="h-full border border-[#E5E5E5] rounded-lg shadow-sm hover:shadow-md hover:border-[#D4D4D4] transition-all duration-200 overflow-hidden">
         <CardContent className="p-4">
           {/* Category Badge */}
-          <Badge className={`text-xs font-medium uppercase tracking-wide mb-2 ${getCategoryColor()}`}>
+          <Badge 
+            className="text-xs font-medium uppercase tracking-wide mb-2 px-2.5 py-1 rounded-md"
+            style={getCategoryStyle()}
+          >
             {specialization.namePL.toUpperCase()}
           </Badge>
 
           {/* Title */}
-          <h3 className="text-lg font-semibold text-slate-900 leading-tight line-clamp-2 mb-2">
+          <h3 className="text-lg font-semibold text-[#171717] leading-tight line-clamp-2 mb-2">
             {specialization.namePL}
           </h3>
 
           {/* Stats */}
-          <div className="flex items-center gap-2 text-xs text-slate-400 mb-3">
+          <div className="flex items-center gap-2 text-xs text-[#A3A3A3] mb-3">
             <span>{specialization.stats.articles} artykułów</span>
             <span>•</span>
             <span>{specialization.stats.reports} raportów</span>
@@ -63,13 +81,13 @@ const SpecializationCard = ({ specialization, onToggleSubscription }: Specializa
               onClick={handleToggleSubscription}
             >
               <Switch checked={isSubscribed} />
-              <span className="text-sm text-slate-600">
+              <span className="text-sm text-[#525252]">
                 {isSubscribed ? 'Zasubskrybowane' : 'Subskrybuj'}
               </span>
             </div>
             <Button
               variant="ghost"
-              className="text-slate-600 hover:text-red-600 hover:bg-slate-50 font-medium px-3 py-2 rounded-md transition-colors duration-150"
+              className="text-[#525252] hover:text-[#E63946] hover:bg-[#FAFAFA] font-medium px-3 py-2 rounded-md transition-colors duration-200"
             >
               Wejdź do kanału
               <ArrowRight className="ml-1 h-4 w-4" />

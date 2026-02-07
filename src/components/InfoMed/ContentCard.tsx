@@ -1,151 +1,183 @@
-import { Clock, FileText, Play, Lock } from 'lucide-react';
+import { Lock, Clock, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MedicalContent, Specialization } from '@/types';
+import { Specialization } from '@/types';
+import { specializations } from '@/data/specializations';
 
 interface ContentCardProps {
-  content: MedicalContent;
-  specialization?: Specialization;
+  content: {
+    id: string;
+    title: string;
+    specializationId: string;
+    type: 'article' | 'ai-report' | 'clinical-case';
+    summary: string;
+    publicationDate: string;
+    source: string;
+    isPremium: boolean;
+    evidenceLevel?: string;
+    author?: string;
+    readingTime?: string;
+    imageUrl?: string;
+  };
+  showSpecialization?: boolean;
 }
 
-const ContentCard = ({ content, specialization }: ContentCardProps) => {
-  const getTypeIcon = () => {
-    switch (content.type) {
-      case 'article':
-        return <FileText className="h-3 w-3" />;
-      case 'ai-report':
-        return <FileText className="h-3 w-3" />;
-      case 'clinical-case':
-        return <Play className="h-3 w-3" />;
-      default:
-        return <FileText className="h-3 w-3" />;
-    }
-  };
+const ContentCard = ({ content, showSpecialization = true }: ContentCardProps) => {
+  const specialization = specializations.find(s => s.id === content.specializationId);
 
-  const getTypeLabel = () => {
-    switch (content.type) {
-      case 'article':
-        return 'ARTYKUŁ';
-      case 'ai-report':
-        return 'AI RAPORT';
-      case 'clinical-case':
-        return 'PRZYPADEK';
-      default:
-        return 'ARTYKUŁ';
+  const getCategoryStyle = () => {
+    if (!specialization) return { backgroundColor: '#FAFAFA', color: '#737373', border: '1px solid #E5E5E5' };
+    
+    if (specialization.id === 'onkologia') {
+      return {
+        backgroundColor: specialization.colors.primary,
+        color: '#FFFFFF',
+        border: 'none'
+      };
     }
-  };
-
-  const getCategoryColor = () => {
-    const categoryMap: Record<string, string> = {
-      'onkologia': 'bg-red-600 text-white',
-      'kardiologia': 'bg-slate-100 text-slate-700 border border-slate-200',
-      'neurologia': 'bg-slate-100 text-slate-700 border border-slate-200',
-      'diabetologia': 'bg-sky-100 text-sky-700',
-      'psychiatria': 'bg-purple-100 text-purple-700',
-      'anestezjologia': 'bg-amber-100 text-amber-700',
+    
+    return {
+      backgroundColor: '#FAFAFA',
+      color: '#737373',
+      border: '1px solid #E5E5E5'
     };
-    return categoryMap[content.specializationId] || 'bg-slate-100 text-slate-700 border border-slate-200';
   };
 
   const getEvidenceLevelColor = () => {
-    if (!content.evidenceLevel) return null;
-    const colors: Record<string, string> = {
-      'A': 'bg-green-600 text-white',
-      'B': 'bg-sky-500 text-white',
-      'C': 'bg-amber-500 text-white',
-      'D': 'bg-slate-500 text-white',
+    const colors: Record<string, { bg: string; text: string }> = {
+      'A': { bg: '#F0FDF4', text: '#16A34A' },
+      'B': { bg: '#FFFBEB', text: '#D97706' },
+      'C': { bg: '#FEF2F2', text: '#DC2626' },
+      'D': { bg: '#F5F5F5', text: '#737373' }
     };
-    return colors[content.evidenceLevel];
+    return colors[content.evidenceLevel || 'D'];
+  };
+
+  const getGradientStyle = () => {
+    if (!specialization) return 'bg-[#262626]';
+    
+    const primaryColor = specialization.colors.primary;
+    return `bg-[${primaryColor}]`;
   };
 
   return (
-    <Card className="h-full border border-slate-200 rounded-lg shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200 overflow-hidden">
-      {/* Image/Thumbnail Area */}
-      <div className="relative aspect-video bg-slate-100 overflow-hidden group">
-        {specialization && (
-          <div className={`absolute inset-0 bg-gradient-to-br ${specialization.colors.primary === 'red-600' ? 'from-red-500 to-red-600' : specialization.colors.primary.includes('sky') ? 'from-sky-500 to-sky-600' : 'from-slate-500 to-slate-600'} opacity-0 group-hover:opacity-100 transition-opacity duration-200`} />
-        )}
-        
-        {/* Type Badge */}
-        <div className="absolute top-3 left-3">
-          <Badge variant="secondary" className="bg-white/90 backdrop-blur border-slate-200 text-slate-900 text-xs font-medium px-2 py-1 rounded flex items-center gap-1.5">
-            {getTypeIcon()}
-            <span>{getTypeLabel()}</span>
-          </Badge>
-        </div>
+    <Link to={`/content/${content.id}`} className="group block">
+      <Card className="h-full border border-[#E5E5E5] rounded-lg shadow-sm hover:shadow-md hover:border-[#D4D4D4] transition-all duration-200 overflow-hidden">
+        <CardContent className="p-0">
+          {/* Image Area */}
+          <div className="relative aspect-video overflow-hidden">
+            {content.imageUrl ? (
+              <img 
+                src={content.imageUrl} 
+                alt={content.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+              />
+            ) : (
+              <div 
+                className={`w-full h-full bg-gradient-to-br ${getGradientStyle()}`}
+              >
+                <div 
+                  className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                  style={{ 
+                    backgroundColor: specialization?.colors.primary === '#E11D48' 
+                      ? 'rgba(225, 29, 72, 0.1)' 
+                      : 'rgba(0, 0, 0, 0.1)' 
+                  }}
+                />
+              </div>
+            )}
+            
+            {/* Lock Icon for Premium */}
+            {content.isPremium && (
+              <div className="absolute top-3 right-3">
+                <div className="bg-white/90 backdrop-blur-sm rounded-full p-2">
+                  <Lock className="h-4 w-4 text-[#E63946]" />
+                </div>
+              </div>
+            )}
+            
+            {/* Evidence Level Badge */}
+            {content.evidenceLevel && (
+              <div className="absolute top-3 left-3">
+                <Badge 
+                  className="text-xs font-semibold px-2 py-0.5 rounded"
+                  style={{ backgroundColor: getEvidenceLevelColor().bg, color: getEvidenceLevelColor().text }}
+                >
+                  Poziom {content.evidenceLevel}
+                </Badge>
+              </div>
+            )}
+          </div>
 
-        {/* Evidence Level Badge */}
-        {content.evidenceLevel && (
-          <Badge className={`absolute top-3 right-3 ${getEvidenceLevelColor()} text-xs font-semibold px-2 py-1 rounded`}>
-            Poziom {content.evidenceLevel}
-          </Badge>
-        )}
+          {/* Content Area */}
+          <div className="p-4">
+            {/* Category & Type */}
+            <div className="flex items-center gap-2 mb-2">
+              {showSpecialization && (
+                <Badge 
+                  className="text-xs font-medium uppercase tracking-wide px-2 py-0.5 rounded-md"
+                  style={getCategoryStyle()}
+                >
+                  {specialization?.namePL.toUpperCase()}
+                </Badge>
+              )}
+              <Badge 
+                variant="outline" 
+                className="text-xs font-medium px-2 py-0.5 rounded"
+                style={{ borderColor: '#E5E5E5', color: '#737373' }}
+              >
+                {content.type === 'ai-report' ? 'RAPORT AI' : content.type === 'clinical-case' ? 'PRZYPADEK' : 'ARTYKUŁ'}
+              </Badge>
+            </div>
 
-        {/* Premium Lock Overlay */}
-        {content.isPremium && (
-          <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-            <div className="bg-white rounded-lg p-3 shadow-lg">
-              <Lock className="h-5 w-5 text-red-600" />
-              <p className="text-xs text-slate-900 font-medium mt-1">Treść premium</p>
+            {/* Title */}
+            <h3 className="text-lg font-semibold text-[#171717] leading-tight line-clamp-2 mb-2">
+              {content.title}
+            </h3>
+
+            {/* Description */}
+            <p className="text-[#525252] text-sm font-normal leading-relaxed line-clamp-3 mb-3">
+              {content.summary}
+            </p>
+
+            {/* Metadata */}
+            <div className="flex items-center justify-between text-xs text-[#A3A3A3]">
+              <div className="flex items-center gap-3">
+                {content.author && (
+                  <span className="text-[#525252]">{content.author}</span>
+                )}
+                {content.readingTime && (
+                  <span className="flex items-center gap-1">
+                    <Clock className="h-3 w-3" />
+                    {content.readingTime}
+                  </span>
+                )}
+              </div>
+              <span className="text-[#A3A3A3]">{content.publicationDate}</span>
+            </div>
+
+            {/* Action */}
+            <div className="mt-4 flex items-center justify-between">
+              <span className="text-xs text-[#A3A3A3]">{content.source}</span>
+              <Button
+                variant="ghost"
+                size="sm"
+                className={
+                  content.isPremium
+                    ? 'text-[#E63946] hover:bg-[#FFF1F2] font-medium px-2 py-1 rounded-md transition-colors duration-200'
+                    : 'text-[#525252] hover:text-[#E63946] hover:bg-[#FAFAFA] font-medium px-2 py-1 rounded-md transition-colors duration-200'
+                }
+              >
+                {content.isPremium ? 'Odblokuj' : 'Czytaj'}
+                <ArrowRight className="ml-1 h-3 w-3" />
+              </Button>
             </div>
           </div>
-        )}
-      </div>
-
-      <CardContent className="p-4">
-        {/* Category Tag */}
-        {specialization && (
-          <Badge variant="outline" className={`mb-2 border text-xs font-medium uppercase tracking-wide ${getCategoryColor()}`}>
-            {specialization.namePL}
-          </Badge>
-        )}
-        
-        {/* Title */}
-        <h3 className="text-slate-900 text-lg font-semibold leading-tight line-clamp-2 mb-2 font-sans">
-          {content.title}
-        </h3>
-
-        {/* Description */}
-        <p className="text-slate-600 text-sm font-normal leading-relaxed line-clamp-3 mb-3 font-sans">
-          {content.summary}
-        </p>
-
-        {/* Meta Info */}
-        <div className="flex items-center gap-2 text-xs text-slate-400 mb-3">
-          {content.readingTime && (
-            <div className="flex items-center gap-1">
-              <Clock className="h-3 w-3" />
-              <span>{content.readingTime}</span>
-            </div>
-          )}
-          <span>•</span>
-          <span>{content.source}</span>
-          <span>•</span>
-          <span>{new Date(content.publicationDate).toLocaleDateString('pl-PL')}</span>
-        </div>
-
-        {/* Author/Patron */}
-        {content.author && (
-          <div className="text-xs text-slate-500 mb-3 pb-3 border-b border-slate-100">
-            <span className="font-medium">Autor: </span>
-            <span>{content.author}</span>
-          </div>
-        )}
-
-        {/* Action Button */}
-        <Button
-          variant={content.isPremium ? 'secondary' : 'ghost'}
-          className={`w-full text-sm font-medium px-3 py-2 rounded-md transition-colors duration-150 ${
-            content.isPremium
-              ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
-              : 'text-slate-600 hover:text-red-600 hover:bg-slate-50'
-          }`}
-        >
-          {content.type === 'clinical-case' ? 'Rozwiąż przypadek' : 'Czytaj artykuł'}
-        </Button>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </Link>
   );
 };
 

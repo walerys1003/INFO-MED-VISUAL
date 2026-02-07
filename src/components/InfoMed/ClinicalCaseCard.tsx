@@ -1,111 +1,160 @@
-import { Clock, Play, Award } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ClinicalCase as ClinicalCaseType, Specialization } from '@/types';
+import { specializations } from '@/data/specializations';
 
 interface ClinicalCaseCardProps {
-  caseData: ClinicalCaseType;
-  specialization?: Specialization;
+  caseData: {
+    id: string;
+    title: string;
+    specializationId: string;
+    difficulty: 'basic' | 'intermediate' | 'advanced' | 'expert';
+    scenario: string;
+    estimatedTime: string;
+    questionsCount?: number;
+  };
 }
 
-const ClinicalCaseCard = ({ caseData, specialization }: ClinicalCaseCardProps) => {
-  const getDifficultyColor = () => {
-    const colors: Record<string, string> = {
-      'basic': 'bg-green-600 text-white',
-      'intermediate': 'bg-sky-500 text-white',
-      'advanced': 'bg-amber-500 text-white',
-      'expert': 'bg-red-600 text-white',
+const ClinicalCaseCard = ({ caseData }: ClinicalCaseCardProps) => {
+  const specialization = specializations.find(s => s.id === caseData.specializationId);
+
+  const getDifficultyStyle = () => {
+    const styles: Record<string, { bg: string; text: string }> = {
+      'basic': { bg: '#F0FDF4', text: '#16A34A' },
+      'intermediate': { bg: '#EFF6FF', text: '#2563EB' },
+      'advanced': { bg: '#FFFBEB', text: '#D97706' },
+      'expert': { bg: '#FEF2F2', text: '#DC2626' }
     };
-    return colors[caseData.difficulty];
+    return styles[caseData.difficulty];
+  };
+
+  const getCategoryStyle = () => {
+    if (!specialization) return { backgroundColor: '#FAFAFA', color: '#737373', border: '1px solid #E5E5E5' };
+    
+    if (specialization.id === 'onkologia') {
+      return {
+        backgroundColor: specialization.colors.primary,
+        color: '#FFFFFF',
+        border: 'none'
+      };
+    }
+    
+    return {
+      backgroundColor: '#FAFAFA',
+      color: '#737373',
+      border: '1px solid #E5E5E5'
+    };
+  };
+
+  const getGradientStyle = () => {
+    const gradients: Record<string, string> = {
+      'expert': 'from-[#DC2626] to-[#B91C1C]',
+      'advanced': 'from-[#D97706] to-[#B45309]',
+      'intermediate': 'from-[#0EA5E9] to-[#0284C7]',
+      'basic': 'from-[#16A34A] to-[#15803D]'
+    };
+    return gradients[caseData.difficulty];
   };
 
   const getDifficultyLabel = () => {
     const labels: Record<string, string> = {
-      'basic': 'PODSTOWY',
+      'basic': 'PODSTAWOWY',
       'intermediate': 'ŚREDNIOZAAWANSOWANY',
       'advanced': 'ZAAWANSOWANY',
-      'expert': 'EKSPERT',
+      'expert': 'EKSPERT'
     };
     return labels[caseData.difficulty];
   };
 
-  const getCategoryColor = () => {
-    const categoryMap: Record<string, string> = {
-      'onkologia': 'bg-red-600 text-white',
-      'kardiologia': 'bg-slate-100 text-slate-700 border border-slate-200',
-      'neurologia': 'bg-slate-100 text-slate-700 border border-slate-200',
-      'diabetologia': 'bg-sky-100 text-sky-700',
-      'psychiatria': 'bg-purple-100 text-purple-700',
-      'anestezjologia': 'bg-amber-100 text-amber-700',
-    };
-    return categoryMap[caseData.specializationId] || 'bg-slate-100 text-slate-700 border border-slate-200';
-  };
-
   return (
-    <Card className="h-full border border-slate-200 rounded-lg shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200 overflow-hidden">
-      {/* Thumbnail Area */}
-      <div className="relative aspect-video bg-slate-100 group">
-        <div className={`absolute inset-0 bg-gradient-to-br ${caseData.difficulty === 'expert' ? 'from-red-600 to-red-700' : caseData.difficulty === 'advanced' ? 'from-amber-500 to-amber-600' : caseData.difficulty === 'intermediate' ? 'from-sky-500 to-sky-600' : 'from-green-500 to-green-600'}`} />
-        
-        {/* Difficulty Badge */}
-        <div className="absolute top-3 left-3">
-          <Badge className={`text-xs font-semibold px-2.5 py-1 rounded-full ${getDifficultyColor()}`}>
-            <Award className="h-3 w-3 mr-1" />
-            {getDifficultyLabel()}
-          </Badge>
-        </div>
-
-        {/* Specialization Badge */}
-        {specialization && (
-          <div className="absolute top-3 right-3">
-            <Badge variant="secondary" className={`bg-white/90 backdrop-blur border-slate-200 text-slate-900 text-xs font-medium px-2 py-0.5 rounded`}>
-              {specialization.namePL}
-            </Badge>
+    <Link to={`/clinical-case/${caseData.id}`} className="group block">
+      <Card className="h-full border border-[#E5E5E5] rounded-lg shadow-sm hover:shadow-md hover:border-[#D4D4D4] transition-all duration-200 overflow-hidden">
+        <CardContent className="p-0">
+          {/* Difficulty Header */}
+          <div 
+            className={`relative h-20 bg-gradient-to-br ${getGradientStyle()} p-4`}
+          >
+            <div className="flex items-start justify-between">
+              <Badge 
+                className="text-xs font-semibold px-2.5 py-1 rounded"
+                style={{ backgroundColor: '#FFFFFF', color: getDifficultyStyle().text }}
+              >
+                {getDifficultyLabel()}
+              </Badge>
+              <Badge 
+                className="text-xs font-medium px-2 py-0.5 rounded"
+                style={getCategoryStyle()}
+              >
+                {specialization?.namePL.toUpperCase()}
+              </Badge>
+            </div>
+            
+            {/* Difficulty Indicator */}
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/10">
+              <div 
+                className="h-full bg-white/50"
+                style={{ 
+                  width: caseData.difficulty === 'expert' ? '100%' : 
+                         caseData.difficulty === 'advanced' ? '75%' : 
+                         caseData.difficulty === 'intermediate' ? '50%' : '25%' 
+                }}
+              />
+            </div>
           </div>
-        )}
 
-        {/* Play Button Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-          <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center transform scale-90 group-hover:scale-100 transition-transform duration-200">
-            <Play className="h-5 w-5 text-slate-900 ml-0.5" />
-          </div>
-        </div>
+          {/* Content */}
+          <div className="p-4">
+            {/* Title */}
+            <h3 className="text-lg font-semibold text-[#171717] leading-tight line-clamp-2 mb-3">
+              {caseData.title}
+            </h3>
 
-        {/* Content Overlay */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
-          <h3 className="text-white text-lg font-semibold leading-tight line-clamp-2 font-sans">
-            {caseData.title}
-          </h3>
-        </div>
-      </div>
+            {/* Scenario */}
+            <p className="text-[#525252] text-sm font-normal leading-relaxed line-clamp-3 mb-4">
+              {caseData.scenario}
+            </p>
 
-      <CardContent className="p-4 pt-0">
-        {/* Stats */}
-        <div className="flex items-center gap-4 text-xs text-slate-400 mb-3 pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-1">
-            <Award className="h-3 w-3" />
-            <span>{caseData.questions.length} pytań</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Clock className="h-3 w-3" />
-            <span>~{caseData.questions.length * 2} min</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Play className="h-3 w-3" />
-            <span>{Math.round(caseData.questions.reduce((sum, q) => sum + q.points, 0) / 10)} pkt</span>
-          </div>
-        </div>
+            {/* Stats */}
+            <div className="flex items-center gap-4 text-xs text-[#A3A3A3] mb-4">
+              <div className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: getDifficultyStyle().text }} />
+                <span>{caseData.questionsCount || 5} pytań</span>
+              </div>
+              <span>•</span>
+              <span>{caseData.estimatedTime}</span>
+            </div>
 
-        {/* Action Button */}
-        <Button
-          className="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors duration-150 group-hover:translate-y-[-2px] transition-transform duration-200"
-        >
-          <Play className="mr-2 h-4 w-4" />
-          Rozpocznij przypadek
-        </Button>
-      </CardContent>
-    </Card>
+            {/* Action Button */}
+            <Button 
+              className="w-full hover:translate-y-[-2px] transition-transform duration-200 text-sm font-medium px-4 py-2 rounded-md transition-colors duration-200"
+              style={{ 
+                backgroundColor: specialization?.id === 'onkologia' ? specialization.colors.primary : '#E63946',
+                color: '#FFFFFF'
+              }}
+              onMouseEnter={(e) => {
+                if (specialization?.id === 'onkologia') {
+                  e.currentTarget.style.backgroundColor = specialization.colors.secondary;
+                } else {
+                  e.currentTarget.style.backgroundColor = '#C1121F';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (specialization?.id === 'onkologia') {
+                  e.currentTarget.style.backgroundColor = specialization.colors.primary;
+                } else {
+                  e.currentTarget.style.backgroundColor = '#E63946';
+                }
+              }}
+            >
+              Rozwiąż przypadek
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </Link>
   );
 };
 

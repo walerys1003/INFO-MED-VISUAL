@@ -1,0 +1,173 @@
+/**
+ * INFO MED 2026 - Specialization Color System
+ * 20 Unique colors for each specialization
+ */
+
+:root {
+  /* Primary Brand Colors */
+  --brand-primary: #E63946;
+  --brand-primary-hover: #C1121F;
+  --brand-secondary: #F1FAEE;
+  --brand-accent: #457B9D;
+  
+  /* Neutral Colors */
+  --neutral-50: #FAFAFA;
+  --neutral-100: #F5F5F5;
+  --neutral-200: #E5E5E5;
+  --neutral-300: #D4D4D4;
+  --neutral-400: #A3A3A3;
+  --neutral-500: #737373;
+  --neutral-600: #525252;
+  --neutral-700: #404040;
+  --neutral-800: #262626;
+  --neutral-900: #171717;
+  
+  /* Background & Surface Colors */
+  --background: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-elevated: #FAFAFA;
+  --surface-pressed: #F5F5F5;
+  
+  /* Border Colors */
+  --border: #E5E5E5;
+  --border-strong: #D4D4D4;
+  --border-subtle: #FAFAFA;
+  
+  /* Text Colors */
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-tertiary: #A3A3A3;
+  --text-inverse: #FFFFFF;
+  
+  /* Status Colors */
+  --success: #22C55E;
+  --success-bg: #F0FDF4;
+  --warning: #F59E0B;
+  --warning-bg: #FFFBEB;
+  --error: #EF4444;
+  --error-bg: #FEF2F2;
+  --info: #3B82F6;
+  --info-bg: #EFF6FF;
+  
+  /* === 20 SPECIALIZATION COLORS === */
+  
+  /* 1. Onkologia - Rose */
+  --spec-onkologia-primary: #E11D48;
+  --spec-onkologia-secondary: #BE123C;
+  --spec-onkologia-light: #FFE4E6;
+  --spec-onkologia-bg: #FFF1F2;
+  
+  /* 2. Kardiologia - Red */
+  --spec-kardiologia-primary: #DC2626;
+  --spec-kardiologia-secondary: #B91C1C;
+  --spec-kardiologia-light: #FEE2E2;
+  --spec-kardiologia-bg: #FEF2F2;
+  
+  /* 3. Diabetologia - Amber */
+  --spec-diabetologia-primary: #F59E0B;
+  --spec-diabetologia-secondary: #D97706;
+  --spec-diabetologia-light: #FEF3C7;
+  --spec-diabetologia-bg: #FFFBEB;
+  
+  /* 4. Neurologia - Purple */
+  --spec-neurologia-primary: #9333EA;
+  --spec-neurologia-secondary: #7C3AED;
+  --spec-neurologia-light: #F3E8FF;
+  --spec-neurologia-bg: #FAF5FF;
+  
+  /* 5. Pulmonologia - Sky */
+  --spec-pulmonologia-primary: #0EA5E9;
+  --spec-pulmonologia-secondary: #0284C7;
+  --spec-pulmonologia-light: #E0F2FE;
+  --spec-pulmonologia-bg: #F0F9FF;
+  
+  /* 6. Reumatologia - Blue */
+  --spec-reumatologia-primary: #2563EB;
+  --spec-reumatologia-secondary: #1D4ED8;
+  --spec-reumatologia-light: #DBEAFE;
+  --spec-reumatologia-bg: #EFF6FF;
+  
+  /* 7. Gastroenterologia - Teal */
+  --spec-gastroenterologia-primary: #14B8A6;
+  --spec-gastroenterologia-secondary: #0D9488;
+  --spec-gastroenterologia-light: #CCFBF1;
+  --spec-gastroenterologia-bg: #F0FDFA;
+  
+  /* 8. Dermatologia - Pink */
+  --spec-dermatologia-primary: #EC4899;
+  --spec-dermatologia-secondary: #DB2777;
+  --spec-dermatologia-light: #FCE7F3;
+  --spec-dermatologia-bg: #FDF2F8;
+  
+  /* 9. Psychiatria - Indigo */
+  --spec-psychiatria-primary: #6366F1;
+  --spec-psychiatria-secondary: #4F46E5;
+  --spec-psychiatria-light: #E0E7FF;
+  --spec-psychiatria-bg: #EEF2FF;
+  
+  /* 10. Endokrynologia - Emerald */
+  --spec-endokrynologia-primary: #10B981;
+  --spec-endokrynologia-secondary: #059669;
+  --spec-endokrynologia-light: #D1FAE5;
+  --spec-endokrynologia-bg: #ECFDF5;
+  
+  /* 11. Infekcjologia - Orange */
+  --spec-infekcjologia-primary: #F97316;
+  --spec-infekcjologia-secondary: #EA580C;
+  --spec-infekcjologia-light: #FFEDD5;
+  --spec-infekcjologia-bg: #FFF7ED;
+  
+  /* 12. Hematologia - Violet */
+  --spec-hematologia-primary: #8B5CF6;
+  --spec-hematologia-secondary: #7C3AED;
+  --spec-hematologia-light: #EDE9FE;
+  --spec-hematologia-bg: #F5F3FF;
+  
+  /* 13. Nefrologia - Cyan */
+  --spec-nefrologia-primary: #06B6D4;
+  --spec-nefrologia-secondary: #0891B2;
+  --spec-nefrologia-light: #CFFAFE;
+  --spec-nefrologia-bg: #ECFEFF;
+  
+  /* 14. Anestezjologia - Slate */
+  --spec-anestezjologia-primary: #475569;
+  --spec-anestezjologia-secondary: #334155;
+  --spec-anestezjologia-light: #F1F5F9;
+  --spec-anestezjologia-bg: #F8FAFC;
+  
+  /* 15. Alergologia - Lime */
+  --spec-alergologia-primary: #84CC16;
+  --spec-alergologia-secondary: #65A30D;
+  --spec-alergologia-light: #ECFCCB;
+  --spec-alergologia-bg: #F7FEE7;
+  
+  /* 16. Urologia - Fuchsia */
+  --spec-urologia-primary: #D946EF;
+  --spec-urologia-secondary: #C026D3;
+  --spec-urologia-light: #FAE8FF;
+  --spec-urologia-bg: #FDF4FF;
+  
+  /* 17. Oftalmologia - Stone */
+  --spec-oftalmologia-primary: #78716C;
+  --spec-oftalmologia-secondary: #57534E;
+  --spec-oftalmologia-light: #F5F5F4;
+  --spec-oftalmologia-bg: #FAFAF9;
+  
+  /* 18. Ginekologia - Rose (lighter) */
+  --spec-ginekologia-primary: #F43F5E;
+  --spec-ginekologia-secondary: #E11D48;
+  --spec-ginekologia-light: #FFE4E6;
+  --spec-ginekologia-bg: #FFF1F2;
+  
+  /* 19. Ortopedia - Zinc */
+  --spec-ortopedia-primary: #71717A;
+  --spec-ortopedia-secondary: #52525B;
+  --spec-ortopedia-light: #F4F4F5;
+  --spec-ortopedia-bg: #FAFAFA;
+  
+  /* 20. Laryngologia - Neutral */
+  --spec-laryngologia-primary: #525252;
+  --spec-laryngologia-secondary: #404040;
+  --spec-laryngologia-light: #F5F5F5;
+  --spec-laryngologia-bg: #FAFAFA;
+}

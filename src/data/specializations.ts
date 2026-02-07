@@ -10,9 +10,9 @@ export const specializations: Specialization[] = [
     subscribed: true,
     featuredTopic: 'Nowe terapie celowane w leczeniu raka płuca',
     colors: {
-      primary: 'rose-600',
-      secondary: 'rose-700',
-      light: 'rose-50',
+      primary: '#E11D48',      /* Rose 600 */
+      secondary: '#BE123C',    /* Rose 700 */
+      light: '#FFE4E6',        /* Rose 100 */
       gradient: 'from-rose-500 to-rose-600'
     },
     stats: {
@@ -30,9 +30,9 @@ export const specializations: Specialization[] = [
     subscribed: true,
     featuredTopic: 'Wytyczne ESC 2024 w leczeniu niewydolności serca',
     colors: {
-      primary: 'red-600',
-      secondary: 'red-700',
-      light: 'red-50',
+      primary: '#DC2626',      /* Red 600 */
+      secondary: '#B91C1C',    /* Red 700 */
+      light: '#FEE2E2',        /* Red 100 */
       gradient: 'from-red-500 to-red-600'
     },
     stats: {
@@ -50,9 +50,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Agonisty GLP-1 w leczeniu otyłości i cukrzycy',
     colors: {
-      primary: 'amber-600',
-      secondary: 'amber-700',
-      light: 'amber-50',
+      primary: '#F59E0B',      /* Amber 500 */
+      secondary: '#D97706',    /* Amber 600 */
+      light: '#FEF3C7',        /* Amber 100 */
       gradient: 'from-amber-500 to-amber-600'
     },
     stats: {
@@ -70,9 +70,9 @@ export const specializations: Specialization[] = [
     subscribed: true,
     featuredTopic: 'Nowe leki w leczeniu choroby Alzheimera',
     colors: {
-      primary: 'purple-600',
-      secondary: 'purple-700',
-      light: 'purple-50',
+      primary: '#9333EA',      /* Purple 600 */
+      secondary: '#7C3AED',    /* Purple 700 */
+      light: '#F3E8FF',        /* Purple 100 */
       gradient: 'from-purple-500 to-purple-600'
     },
     stats: {
@@ -90,9 +90,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Biologiczne leczenie ciężkiej astmy',
     colors: {
-      primary: 'sky-600',
-      secondary: 'sky-700',
-      light: 'sky-50',
+      primary: '#0EA5E9',      /* Sky 500 */
+      secondary: '#0284C7',    /* Sky 600 */
+      light: '#E0F2FE',        /* Sky 100 */
       gradient: 'from-sky-500 to-sky-600'
     },
     stats: {
@@ -110,9 +110,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Terapie biologiczne w RZS',
     colors: {
-      primary: 'blue-600',
-      secondary: 'blue-700',
-      light: 'blue-50',
+      primary: '#2563EB',      /* Blue 600 */
+      secondary: '#1D4ED8',    /* Blue 700 */
+      light: '#DBEAFE',        /* Blue 100 */
       gradient: 'from-blue-500 to-blue-600'
     },
     stats: {
@@ -130,9 +130,9 @@ export const specializations: Specialization[] = [
     subscribed: true,
     featuredTopic: 'Leczenie NABP - nowe wytyczne',
     colors: {
-      primary: 'teal-600',
-      secondary: 'teal-700',
-      light: 'teal-50',
+      primary: '#14B8A6',      /* Teal 500 */
+      secondary: '#0D9488',    /* Teal 600 */
+      light: '#CCFBF1',        /* Teal 100 */
       gradient: 'from-teal-500 to-teal-600'
     },
     stats: {
@@ -150,9 +150,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Leczenie biologiczne łuszczycy',
     colors: {
-      primary: 'pink-600',
-      secondary: 'pink-700',
-      light: 'pink-50',
+      primary: '#EC4899',      /* Pink 500 */
+      secondary: '#DB2777',    /* Pink 600 */
+      light: '#FCE7F3',        /* Pink 100 */
       gradient: 'from-pink-500 to-pink-600'
     },
     stats: {
@@ -170,9 +170,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Psychoterapia w leczeniu depresji',
     colors: {
-      primary: 'indigo-600',
-      secondary: 'indigo-700',
-      light: 'indigo-50',
+      primary: '#6366F1',      /* Indigo 500 */
+      secondary: '#4F46E5',    /* Indigo 600 */
+      light: '#E0E7FF',        /* Indigo 100 */
       gradient: 'from-indigo-500 to-indigo-600'
     },
     stats: {
@@ -190,9 +190,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Leczenie niedoczynności tarczycy',
     colors: {
-      primary: 'emerald-600',
-      secondary: 'emerald-700',
-      light: 'emerald-50',
+      primary: '#10B981',      /* Emerald 500 */
+      secondary: '#059669',    /* Emerald 600 */
+      light: '#D1FAE5',        /* Emerald 100 */
       gradient: 'from-emerald-500 to-emerald-600'
     },
     stats: {
@@ -210,9 +210,9 @@ export const specializations: Specialization[] = [
     subscribed: true,
     featuredTopic: 'Post-COVID - długoterminowe powikłania',
     colors: {
-      primary: 'orange-600',
-      secondary: 'orange-700',
-      light: 'orange-50',
+      primary: '#F97316',      /* Orange 500 */
+      secondary: '#EA580C',    /* Orange 600 */
+      light: '#FFEDD5',        /* Orange 100 */
       gradient: 'from-orange-500 to-orange-600'
     },
     stats: {
@@ -230,9 +230,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Nowe terapie w białaczce',
     colors: {
-      primary: 'violet-600',
-      secondary: 'violet-700',
-      light: 'violet-50',
+      primary: '#8B5CF6',      /* Violet 500 */
+      secondary: '#7C3AED',    /* Violet 600 */
+      light: '#EDE9FE',        /* Violet 100 */
       gradient: 'from-violet-500 to-violet-600'
     },
     stats: {
@@ -250,9 +250,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'SGLT2 inhibitory w ochronze nerek',
     colors: {
-      primary: 'cyan-600',
-      secondary: 'cyan-700',
-      light: 'cyan-50',
+      primary: '#06B6D4',      /* Cyan 500 */
+      secondary: '#0891B2',    /* Cyan 600 */
+      light: '#CFFAFE',        /* Cyan 100 */
       gradient: 'from-cyan-500 to-cyan-600'
     },
     stats: {
@@ -270,9 +270,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Nowe leki w znieczuleniu ogólnym',
     colors: {
-      primary: 'slate-600',
-      secondary: 'slate-700',
-      light: 'slate-50',
+      primary: '#475569',      /* Slate 600 */
+      secondary: '#334155',    /* Slate 700 */
+      light: '#F1F5F9',        /* Slate 100 */
       gradient: 'from-slate-500 to-slate-600'
     },
     stats: {
@@ -290,9 +290,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'OIT w leczeniu alergii pokarmowych',
     colors: {
-      primary: 'lime-600',
-      secondary: 'lime-700',
-      light: 'lime-50',
+      primary: '#84CC16',      /* Lime 500 */
+      secondary: '#65A30D',    /* Lime 600 */
+      light: '#ECFCCB',        /* Lime 100 */
       gradient: 'from-lime-500 to-lime-600'
     },
     stats: {
@@ -310,9 +310,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Minimally inwazyjne leczenie kamicy',
     colors: {
-      primary: 'fuchsia-600',
-      secondary: 'fuchsia-700',
-      light: 'fuchsia-50',
+      primary: '#D946EF',      /* Fuchsia 500 */
+      secondary: '#C026D3',    /* Fuchsia 600 */
+      light: '#FAE8FF',        /* Fuchsia 100 */
       gradient: 'from-fuchsia-500 to-fuchsia-600'
     },
     stats: {
@@ -330,9 +330,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Nowe techniki w operacji zaćmy',
     colors: {
-      primary: 'stone-600',
-      secondary: 'stone-700',
-      light: 'stone-50',
+      primary: '#78716C',      /* Stone 500 */
+      secondary: '#57534E',    /* Stone 600 */
+      light: '#F5F5F4',        /* Stone 100 */
       gradient: 'from-stone-500 to-stone-600'
     },
     stats: {
@@ -350,9 +350,9 @@ export const specializations: Specialization[] = [
     subscribed: true,
     featuredTopic: 'HPV - nowe strategie profilaktyki',
     colors: {
-      primary: 'rose-500',
-      secondary: 'rose-600',
-      light: 'rose-50',
+      primary: '#F43F5E',      /* Rose 500 */
+      secondary: '#E11D48',    /* Rose 600 */
+      light: '#FFE4E6',        /* Rose 100 */
       gradient: 'from-rose-400 to-rose-500'
     },
     stats: {
@@ -370,9 +370,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Rekonstrukcja więzadła krzyżowego ACL',
     colors: {
-      primary: 'zinc-600',
-      secondary: 'zinc-700',
-      light: 'zinc-50',
+      primary: '#71717A',      /* Zinc 500 */
+      secondary: '#52525B',    /* Zinc 600 */
+      light: '#F4F4F5',        /* Zinc 100 */
       gradient: 'from-zinc-500 to-zinc-600'
     },
     stats: {
@@ -390,9 +390,9 @@ export const specializations: Specialization[] = [
     subscribed: false,
     featuredTopic: 'Leczenie polipów nosa',
     colors: {
-      primary: 'neutral-600',
-      secondary: 'neutral-700',
-      light: 'neutral-50',
+      primary: '#525252',      /* Neutral 600 */
+      secondary: '#404040',    /* Neutral 700 */
+      light: '#F5F5F5',        /* Neutral 100 */
       gradient: 'from-neutral-500 to-neutral-600'
     },
     stats: {

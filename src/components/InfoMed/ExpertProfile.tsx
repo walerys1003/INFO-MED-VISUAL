@@ -1,64 +1,125 @@
-import { ExternalLink, FileText } from 'lucide-react';
+import { Star, MessageSquare, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Expert, Specialization } from '@/types';
+import { specializations } from '@/data/specializations';
 
 interface ExpertProfileProps {
-  expert: Expert;
-  specializations: Specialization[];
+  expert: {
+    id: string;
+    name: string;
+    title: string;
+    specializations: string[];
+    credentials: string;
+    photoUrl: string;
+    institution: string;
+    articles?: number;
+    cases?: number;
+  };
 }
 
-const ExpertProfile = ({ expert, specializations }: ExpertProfileProps) => {
-  const specBadges = expert.specializations
-    .map(id => specializations.find(s => s.id === id))
-    .filter(Boolean);
+const ExpertProfile = ({ expert }: ExpertProfileProps) => {
+  const getSpecBadges = () => {
+    return expert.specializations.map(specId => {
+      const spec = specializations.find(s => s.id === specId);
+      if (!spec) return null;
+      
+      const isOnkologia = spec.id === 'onkologia';
+      const style = isOnkologia 
+        ? { backgroundColor: spec.colors.primary, color: '#FFFFFF', border: 'none' }
+        : { backgroundColor: '#FAFAFA', color: '#737373', border: '1px solid #E5E5E5' };
+      
+      return (
+        <Badge 
+          key={spec.id}
+          className="text-xs px-2 py-0.5 rounded"
+          style={style}
+        >
+          {spec.namePL}
+        </Badge>
+      );
+    });
+  };
 
   return (
-    <Card className="border border-slate-200 rounded-lg shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200 overflow-hidden">
-      <CardContent className="p-4">
-        <div className="flex flex-col md:flex-row gap-4">
-          {/* Avatar Section */}
-          <div className="flex-shrink-0">
-            <Avatar className="h-12 w-12">
-              <AvatarImage src={expert.photoUrl} alt={expert.name} />
-              <AvatarFallback className="bg-slate-700 text-white text-sm font-medium">
-                {expert.name.split(' ').map(n => n[0]).join('')}
-              </AvatarFallback>
-            </Avatar>
-          </div>
-
-          {/* Info Section */}
-          <div className="flex-1">
-            <div className="flex items-start justify-between mb-2">
-              <div>
-                <h3 className="text-slate-900 text-sm font-semibold mb-1 font-sans">
-                  {expert.name}
-                </h3>
-                <Badge className="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">
-                  {expert.title}
-                </Badge>
+    <Card className="border border-[#E5E5E5] rounded-lg shadow-sm hover:shadow-md hover:border-[#D4D4D4] transition-all duration-200">
+      <CardContent className="p-6">
+        <div className="flex gap-4">
+          {/* Photo */}
+          <div className="shrink-0">
+            {expert.photoUrl ? (
+              <img 
+                src={expert.photoUrl} 
+                alt={expert.name}
+                className="w-20 h-20 rounded-lg object-cover"
+              />
+            ) : (
+              <div className="w-20 h-20 rounded-lg bg-[#F5F5F5] flex items-center justify-center">
+                <User className="h-10 w-10 text-[#A3A3A3]" />
               </div>
-              <Button variant="ghost" size="sm" className="text-slate-600 hover:text-red-600 hover:bg-slate-50 text-xs font-medium px-2 py-1.5 rounded-md transition-colors duration-150 h-8">
-                Zadaj pytanie
-              </Button>
-            </div>
-
-            <p className="text-slate-600 text-sm mb-3 font-normal">{expert.institution}</p>
-          
-            <div className="flex flex-wrap gap-2 mb-3">
-              {specBadges.map((spec, idx) => (
-                <Badge key={idx} variant="outline" className="text-xs border-slate-200 text-slate-700 px-2 py-0.5 rounded">
-                  {spec?.namePL}
-                </Badge>
-              ))}
-            </div>
-
-            <p className="text-slate-500 text-xs font-normal">
-              {expert.credentials}
-            </p>
+            )}
           </div>
+
+          {/* Info */}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-start gap-2 mb-1">
+              <h3 className="text-base font-semibold text-[#171717] truncate">
+                {expert.name}
+              </h3>
+              <Badge 
+                className="text-xs px-2 py-0.5 rounded"
+                style={{ backgroundColor: '#FAFAFA', color: '#737373', border: '1px solid #E5E5E5' }}
+              >
+                {expert.title}
+              </Badge>
+            </div>
+            
+            <p className="text-[#525252] text-sm mb-3 font-normal">
+              {expert.institution}
+            </p>
+
+            {/* Specializations */}
+            <div className="flex flex-wrap gap-1.5 mb-3">
+              {getSpecBadges()}
+            </div>
+
+            {/* Stats */}
+            <div className="flex items-center gap-4 text-xs text-[#A3A3A3] mb-3">
+              {expert.articles && (
+                <span className="flex items-center gap-1">
+                  <span className="font-medium text-[#404040]">{expert.articles}</span>
+                  artykułów
+                </span>
+              )}
+              {expert.cases && (
+                <span className="flex items-center gap-1">
+                  <span className="font-medium text-[#404040]">{expert.cases}</span>
+                  przypadków
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Actions */}
+        <div className="flex gap-2 mt-4 pt-4 border-t border-[#E5E5E5]">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="flex-1 text-[#525252] hover:text-[#E63946] hover:bg-[#FAFAFA] text-xs font-medium px-2 py-1.5 rounded-md transition-colors duration-200"
+          >
+            <MessageSquare className="mr-1 h-4 w-4" />
+            Wyślij wiadomość
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="flex-1 text-[#525252] hover:text-[#E63946] hover:bg-[#FAFAFA] text-xs font-medium px-2 py-1.5 rounded-md transition-colors duration-200"
+          >
+            <Star className="mr-1 h-4 w-4" />
+            Zobacz profil
+          </Button>
         </div>
       </CardContent>
     </Card>

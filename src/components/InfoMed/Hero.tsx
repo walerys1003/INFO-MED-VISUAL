@@ -16,7 +16,7 @@ const Hero = () => {
       category: 'Kardiologia',
       tag: 'AKTUALIZACJA',
       description: 'Europejskie Towarzystwo Kardiologiczne prezentuje nowe rekomendacje dotyczące diagnostyki i leczenia niewydolności serca z uwzględnieniem najnowszych badań klinicznych.',
-      gradient: 'from-red-600 to-red-700'
+      gradient: 'from-[#DC2626] to-[#B91C1C]'
     },
     {
       id: 2,
@@ -24,7 +24,7 @@ const Hero = () => {
       category: 'Onkologia',
       tag: 'NOWOŚĆ',
       description: 'Przegląd najnowszych terapii celowanych w leczeniu niedrobnokomórkowego raka płuca, w tym inhibitory EGFR, ALK, ROS1 i nowe cząsteczki.',
-      gradient: 'from-slate-700 to-slate-800'
+      gradient: 'from-[#262626] to-[#171717]'
     },
     {
       id: 3,
@@ -32,7 +32,7 @@ const Hero = () => {
       category: 'Reumatologia',
       tag: 'PRZEŁOM',
       description: 'Systematyczny przegląd badań oceniających skuteczność terapii biologicznych w reumatoidalnym zapaleniu stawów i innych chorobach autoimmunologicznych.',
-      gradient: 'from-slate-600 to-slate-700'
+      gradient: 'from-[#404040] to-[#262626]'
     }
   ];
 
@@ -48,15 +48,19 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Featured Story - Left Column */}
           <div className="lg:col-span-2">
-            <div className="group relative overflow-hidden rounded-lg border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200">
-              <div className={`relative aspect-video bg-gradient-to-br ${featuredContent[featuredIndex].gradient}`}>
+            <div className="group relative overflow-hidden rounded-lg border border-[#E5E5E5] shadow-sm hover:shadow-md hover:border-[#D4D4D4] transition-all duration-200">
+              <div 
+                className={`relative aspect-video bg-gradient-to-br ${featuredContent[featuredIndex].gradient}`}
+              >
                 {/* Category Tag */}
                 <div className="absolute top-4 left-4">
-                  <Badge className={`text-xs font-medium uppercase tracking-wide ${
-                    featuredContent[featuredIndex].category === 'Onkologia'
-                      ? 'bg-red-600 text-white'
-                      : 'bg-slate-100 text-slate-700 border border-slate-200'
-                  }`}>
+                  <Badge 
+                    className={`text-xs font-medium uppercase tracking-wide ${
+                      featuredContent[featuredIndex].category === 'Onkologia'
+                        ? 'bg-[#E11D48] text-white'
+                        : 'bg-[#FAFAFA] text-[#404040] border border-[#E5E5E5]'
+                    }`}
+                  >
                     {featuredContent[featuredIndex].tag}
                   </Badge>
                 </div>
@@ -64,17 +68,19 @@ const Hero = () => {
                 {/* Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-                    <Play className="h-5 w-5 text-red-600 ml-0.5" />
+                    <Play className="h-5 w-5 text-[#E63946] ml-0.5" />
                   </div>
                 </div>
 
                 {/* Image Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 flex flex-col justify-end">
-                  <Badge className="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-full w-fit mb-2">
-                    <span className="w-2 h-2 bg-white rounded-full animate-pulse" />
+                  <Badge 
+                    className="inline-flex items-center gap-1.5 bg-[#22C55E] text-white text-xs font-semibold px-3 py-1 rounded-full w-fit mb-2"
+                  >
+                    <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
                     NA ŻYWO
                   </Badge>
-                  <h2 className="text-white text-2xl md:text-3xl font-bold leading-tight font-sans">
+                  <h2 className="text-white text-2xl md:text-3xl font-bold leading-tight">
                     {featuredContent[featuredIndex].title}
                   </h2>
                   <p className="text-white/90 text-sm font-normal leading-relaxed line-clamp-2 mt-2">
@@ -92,11 +98,11 @@ const Hero = () => {
           {/* Right Column - Video & News Cards */}
           <div className="space-y-6">
             {/* Video Card */}
-            <div className="relative group overflow-hidden rounded-lg border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200">
-              <div className="aspect-video bg-slate-900 flex items-center justify-center">
+            <div className="relative group overflow-hidden rounded-lg border border-[#E5E5E5] shadow-sm hover:shadow-md hover:border-[#D4D4D4] transition-all duration-200">
+              <div className="aspect-video bg-[#171717] flex items-center justify-center">
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
                   <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-                    <Play className="h-5 w-5 text-slate-900 ml-0.5" />
+                    <Play className="h-5 w-5 text-[#171717] ml-0.5" />
                   </div>
                 </div>
                 {/* Duration Badge */}
@@ -107,22 +113,28 @@ const Hero = () => {
             </div>
 
             {/* Daily Stats Card */}
-            <Card className="border border-slate-200 rounded-lg">
+            <Card className="border border-[#E5E5E5] rounded-lg">
               <CardContent className="p-4">
-                <h3 className="text-slate-900 text-lg font-semibold mb-4">Dzisiaj</h3>
+                <h3 className="text-[#171717] text-lg font-semibold mb-4">Dzisiaj</h3>
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
-                    <div className="bg-green-600 w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5">
+                    <div 
+                      className="w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5"
+                      style={{ backgroundColor: '#22C55E' }}
+                    >
                       <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
                     </div>
                     <div>
-                      <div className="text-green-600 text-xs font-medium uppercase tracking-wide">
+                      <div 
+                        className="text-xs font-medium uppercase tracking-wide"
+                        style={{ color: '#22C55E' }}
+                      >
                         NA ŻYWO
                       </div>
-                      <div className="text-slate-900 text-3xl font-bold">
+                      <div className="text-[#171717] text-3xl font-bold">
                         {dailyStats.articles}
                       </div>
-                      <div className="text-slate-500 text-xs">
+                      <div className="text-[#A3A3A3] text-xs">
                         artykułów
                       </div>
                     </div>
@@ -134,17 +146,17 @@ const Hero = () => {
         </div>
 
         {/* Category Navigation Bar */}
-        <div className="mt-8 bg-white border-b border-slate-200">
+        <div className="mt-8 bg-white border-b border-[#E5E5E5]">
           <div className="overflow-x-auto scrollbar-hide">
             <div className="flex gap-2">
               {specializations.slice(0, 8).map((spec) => (
                 <Link
                   key={spec.id}
                   to={`/specialization/${spec.id}`}
-                  className={`text-sm font-medium px-4 py-2 border-b-2 transition-colors duration-150 ${
+                  className={`text-sm font-medium px-4 py-2 border-b-2 transition-colors duration-200 ${
                     spec.id === 'onkologia'
-                      ? 'border-red-600 text-slate-900'
-                      : 'border-transparent text-slate-600 hover:text-red-600'
+                      ? 'border-[#E63946] text-[#171717]'
+                      : 'border-transparent text-[#525252] hover:text-[#E63946]'
                   }`}
                 >
                   {spec.namePL}

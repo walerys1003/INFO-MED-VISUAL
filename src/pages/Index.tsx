@@ -18,7 +18,7 @@ const Index = () => {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <Header />
       <main>
         <Hero />
@@ -29,10 +29,10 @@ const Index = () => {
             {/* Section Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
               <div>
-                <h1 className="text-slate-900 text-2xl font-bold mb-1 font-sans">
+                <h1 className="text-[#171717] text-2xl font-bold mb-1">
                   Kanały tematyczne
                 </h1>
-                <p className="text-slate-600 text-sm font-normal">
+                <p className="text-[#525252] text-sm font-normal">
                   Przeglądaj aktualności z 20 specjalizacji medycznych
                 </p>
               </div>
@@ -42,22 +42,24 @@ const Index = () => {
                 <Button
                   variant={filter === 'all' ? 'default' : 'outline'}
                   onClick={() => setFilter('all')}
-                  className={`${
+                  style={
                     filter === 'all'
-                      ? 'bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors duration-150'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2 rounded-md border border-slate-200 transition-colors duration-150'
-                  }`}
+                      ? { backgroundColor: '#E63946', color: '#FFFFFF' }
+                      : { backgroundColor: '#FAFAFA', color: '#404040', border: '1px solid #E5E5E5' }
+                  }
+                  className="text-sm font-medium px-4 py-2 rounded-md transition-colors duration-200"
                 >
                   Wszystkie
                 </Button>
                 <Button
                   variant={filter === 'subscribed' ? 'default' : 'outline'}
                   onClick={() => setFilter('subscribed')}
-                  className={`${
+                  style={
                     filter === 'subscribed'
-                      ? 'bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors duration-150'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2 rounded-md border border-slate-200 transition-colors duration-150'
-                  }`}
+                      ? { backgroundColor: '#E63946', color: '#FFFFFF' }
+                      : { backgroundColor: '#FAFAFA', color: '#404040', border: '1px solid #E5E5E5' }
+                  }
+                  className="text-sm font-medium px-4 py-2 rounded-md transition-colors duration-200"
                 >
                   Subskrybowane
                 </Button>
@@ -77,12 +79,13 @@ const Index = () => {
 
             {filteredSpecializations.length === 0 && (
               <div className="text-center py-12">
-                <p className="text-slate-500 text-sm font-normal">
+                <p className="text-[#525252] text-sm font-normal">
                   Brak specjalizacji w tym filtrowaniu
                 </p>
                 <Button
                   variant="outline"
-                  className="mt-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2 rounded-md border border-slate-200 transition-colors duration-150"
+                  style={{ backgroundColor: '#FAFAFA', color: '#404040', border: '1px solid #E5E5E5' }}
+                  className="mt-4 text-sm font-medium px-4 py-2 rounded-md transition-colors duration-200"
                   onClick={() => setFilter('all')}
                 >
                   Pokaż wszystkie specjalizacje
@@ -93,16 +96,19 @@ const Index = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-12 bg-slate-100 border-t border-slate-200">
+        <section className="py-12 bg-[#F5F5F5] border-t border-[#E5E5E5]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-slate-900 text-3xl font-bold mb-3 font-sans">
+            <h2 className="text-[#171717] text-3xl font-bold mb-3">
               Dołącz do społeczności 24 MEDICAL
             </h2>
-            <p className="text-slate-600 text-base font-normal mb-6 max-w-2xl mx-auto">
+            <p className="text-[#525252] text-base font-normal mb-6 max-w-2xl mx-auto">
               Odblokuj pełny dostęp do artykułów, raportów AI i przypadków klinicznych. 
               Zarejestruj się i zweryfikuj swoje uprawnienia lekarskie.
             </p>
-            <Button className="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-6 py-3 rounded-md transition-colors duration-150">
+            <Button 
+              style={{ backgroundColor: '#E63946', color: '#FFFFFF' }}
+              className="text-sm font-medium px-6 py-3 rounded-md transition-colors duration-200"
+            >
               Zarejestruj się
             </Button>
           </div>
