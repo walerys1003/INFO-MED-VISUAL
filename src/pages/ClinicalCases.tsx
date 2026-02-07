@@ -161,9 +161,8 @@ const ClinicalCases = () => {
               return (
                 <ClinicalCaseCard
                   key={caseItem.id}
-                  clinicalCase={caseItem}
+                  caseData={caseItem}
                   specialization={specialization}
-                  onClick={() => setActiveCase(caseItem)}
                 />
               );
             })}
