@@ -1,9 +1,9 @@
+import { useEffect, useState } from 'react';
 import Header from '@/components/InfoMed/Header';
 import Hero from '@/components/InfoMed/Hero';
 import SpecializationCard from '@/components/InfoMed/SpecializationCard';
 import { Button } from '@/components/ui/button';
 import { specializations } from '@/data/specializations';
-import { useState } from 'react';
 
 const Index = () => {
   const [filter, setFilter] = useState<'all' | 'subscribed'>('all');
@@ -17,37 +17,63 @@ const Index = () => {
     return true;
   });
 
+  // Initialize scroll animations
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+    animatedElements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, [filter]); // Re-run when filter changes to observe new elements
+
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#F8FAFC]">
       <Header />
       <main>
         <Hero />
         
         {/* Specializations Section */}
-        <section className="py-8">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-12">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             {/* Section Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
               <div>
-                <h1 className="text-[#171717] text-2xl font-bold mb-1">
+                <h1 className="text-[#0F172A] text-fluid-h2 font-bold mb-2">
                   Kanały tematyczne
                 </h1>
-                <p className="text-[#525252] text-sm font-normal">
-                  Przeglądaj aktualności z 20 specjalizacji medycznych
+                <p className="text-[#475569] text-base font-normal">
+                  Przeglądaj aktualności z {specializations.length} specjalizacji medycznych
                 </p>
               </div>
               
               {/* Filters */}
-              <div className="flex gap-2">
+              <div className="flex gap-2.5">
                 <Button
                   variant={filter === 'all' ? 'default' : 'outline'}
                   onClick={() => setFilter('all')}
                   style={
                     filter === 'all'
-                      ? { backgroundColor: '#E63946', color: '#FFFFFF' }
-                      : { backgroundColor: '#FAFAFA', color: '#404040', border: '1px solid #E5E5E5' }
+                      ? { backgroundColor: '#E11D48', color: '#FFFFFF' }
+                      : { backgroundColor: 'transparent', color: '#475569', border: '1.5px solid #E2E8F0' }
                   }
-                  className="text-sm font-medium px-4 py-2 rounded-md transition-colors duration-200"
+                  className={`text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 ${
+                    filter === 'all' 
+                      ? 'shadow-[0_2px_8px_rgba(225,29,72,0.25)] hover:shadow-[0_4px_16px_rgba(225,29,72,0.35)] hover:-translate-y-0.5' 
+                      : 'hover:bg-[#F1F5F9] hover:border-[#CBD5E1]'
+                  }`}
                 >
                   Wszystkie
                 </Button>
@@ -56,10 +82,14 @@ const Index = () => {
                   onClick={() => setFilter('subscribed')}
                   style={
                     filter === 'subscribed'
-                      ? { backgroundColor: '#E63946', color: '#FFFFFF' }
-                      : { backgroundColor: '#FAFAFA', color: '#404040', border: '1px solid #E5E5E5' }
+                      ? { backgroundColor: '#E11D48', color: '#FFFFFF' }
+                      : { backgroundColor: 'transparent', color: '#475569', border: '1.5px solid #E2E8F0' }
                   }
-                  className="text-sm font-medium px-4 py-2 rounded-md transition-colors duration-200"
+                  className={`text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 ${
+                    filter === 'subscribed' 
+                      ? 'shadow-[0_2px_8px_rgba(225,29,72,0.35)] hover:shadow-[0_4px_16px_rgba(225,29,72,0.45)] hover:-translate-y-0.5' 
+                      : 'hover:bg-[#F1F5F9] hover:border-[#CBD5E1]'
+                  }`}
                 >
                   Subskrybowane
                 </Button>
@@ -67,25 +97,29 @@ const Index = () => {
             </div>
 
             {/* Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {filteredSpecializations.map((spec) => (
-                <SpecializationCard
-                  key={spec.id}
-                  specialization={spec}
-                  onToggleSubscription={handleToggleSubscription}
-                />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {filteredSpecializations.map((spec, index) => (
+                <div 
+                  key={spec.id} 
+                  className={`animate-on-scroll stagger-${(index % 8) + 1}`}
+                >
+                  <SpecializationCard
+                    specialization={spec}
+                    onToggleSubscription={handleToggleSubscription}
+                  />
+                </div>
               ))}
             </div>
 
             {filteredSpecializations.length === 0 && (
-              <div className="text-center py-12">
-                <p className="text-[#525252] text-sm font-normal">
+              <div className="text-center py-16">
+                <p className="text-[#475569] text-base font-normal">
                   Brak specjalizacji w tym filtrowaniu
                 </p>
                 <Button
                   variant="outline"
-                  style={{ backgroundColor: '#FAFAFA', color: '#404040', border: '1px solid #E5E5E5' }}
-                  className="mt-4 text-sm font-medium px-4 py-2 rounded-md transition-colors duration-200"
+                  style={{ backgroundColor: 'transparent', color: '#475569', border: '1.5px solid #E2E8F0' }}
+                  className="mt-4 text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 hover:bg-[#F1F5F9] hover:border-[#CBD5E1]"
                   onClick={() => setFilter('all')}
                 >
                   Pokaż wszystkie specjalizacje
@@ -96,18 +130,17 @@ const Index = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-12 bg-[#F5F5F5] border-t border-[#E5E5E5]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-[#171717] text-3xl font-bold mb-3">
+        <section className="py-16 bg-gradient-to-br from-[#1E293B] to-[#0F172A] border-t border-[#334155]">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="text-white text-fluid-h2 font-bold mb-4">
               Dołącz do społeczności 24 MEDICAL
             </h2>
-            <p className="text-[#525252] text-base font-normal mb-6 max-w-2xl mx-auto">
+            <p className="text-[#94A3B8] text-lg font-normal mb-8 max-w-2xl mx-auto leading-relaxed">
               Odblokuj pełny dostęp do artykułów, raportów AI i przypadków klinicznych. 
               Zarejestruj się i zweryfikuj swoje uprawnienia lekarskie.
             </p>
             <Button 
-              style={{ backgroundColor: '#E63946', color: '#FFFFFF' }}
-              className="text-sm font-medium px-6 py-3 rounded-md transition-colors duration-200"
+              className="bg-gradient-to-r from-[#E11D48] to-[#BE123C] hover:from-[#BE123C] hover:to-[#881337] text-white text-base font-semibold px-8 py-3.5 rounded-xl shadow-[0_2px_8px_rgba(225,29,72,0.25)] hover:shadow-[0_4px_16px_rgba(225,29,72,0.35)] hover:-translate-y-0.5 transition-all duration-200"
             >
               Zarejestruj się
             </Button>

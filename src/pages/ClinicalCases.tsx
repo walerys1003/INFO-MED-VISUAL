@@ -156,16 +156,12 @@ const ClinicalCases = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCases.map((caseItem) => {
-              const specialization = specializations.find(s => s.id === caseItem.specializationId);
-              return (
-                <ClinicalCaseCard
-                  key={caseItem.id}
-                  caseData={caseItem}
-                  specialization={specialization}
-                />
-              );
-            })}
+            {filteredCases.map((caseItem) => (
+              <ClinicalCaseCard
+                key={caseItem.id}
+                caseData={caseItem}
+              />
+            ))}
           </div>
 
           {filteredCases.length === 0 && (

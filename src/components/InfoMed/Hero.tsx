@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play, Clock } from 'lucide-react';
+import { ArrowRight, Play, Clock, TrendingUp, FileText, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { specializations } from '@/data/specializations';
 
 const Hero = () => {
@@ -24,7 +23,7 @@ const Hero = () => {
       category: 'Onkologia',
       tag: 'NOWOŚĆ',
       description: 'Przegląd najnowszych terapii celowanych w leczeniu niedrobnokomórkowego raka płuca, w tym inhibitory EGFR, ALK, ROS1 i nowe cząsteczki.',
-      gradient: 'from-[#262626] to-[#171717]'
+      gradient: 'from-[#E11D48] to-[#BE123C]'
     },
     {
       id: 3,
@@ -32,7 +31,7 @@ const Hero = () => {
       category: 'Reumatologia',
       tag: 'PRZEŁOM',
       description: 'Systematyczny przegląd badań oceniających skuteczność terapii biologicznych w reumatoidalnym zapaleniu stawów i innych chorobach autoimmunologicznych.',
-      gradient: 'from-[#404040] to-[#262626]'
+      gradient: 'from-[#7C3AED] to-[#6366F1]'
     }
   ];
 
@@ -43,51 +42,42 @@ const Hero = () => {
   };
 
   return (
-    <section className="bg-white py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="hero-gradient py-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Featured Story - Left Column */}
           <div className="lg:col-span-2">
-            <div className="group relative overflow-hidden rounded-lg border border-[#E5E5E5] shadow-sm hover:shadow-md hover:border-[#D4D4D4] transition-all duration-200">
+            <div className="group relative overflow-hidden rounded-[24px] shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
               <div 
                 className={`relative aspect-video bg-gradient-to-br ${featuredContent[featuredIndex].gradient}`}
               >
                 {/* Category Tag */}
-                <div className="absolute top-4 left-4">
-                  <Badge 
-                    className={`text-xs font-medium uppercase tracking-wide ${
-                      featuredContent[featuredIndex].category === 'Onkologia'
-                        ? 'bg-[#E11D48] text-white'
-                        : 'bg-[#FAFAFA] text-[#404040] border border-[#E5E5E5]'
-                    }`}
-                  >
+                <div className="absolute top-6 left-6">
+                  <span className="badge-specialty" style={{ '--color': '#E11D48', '--color-dark': '#BE123C' } as React.CSSProperties}>
                     {featuredContent[featuredIndex].tag}
-                  </Badge>
+                  </span>
                 </div>
                 
-                {/* Play Button */}
+                {/* Play Button 2026 */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-                    <Play className="h-5 w-5 text-[#E63946] ml-0.5" />
+                  <div className="play-button-2026">
+                    <Play className="h-8 w-8 text-white ml-1" fill="white" />
                   </div>
                 </div>
 
                 {/* Image Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 flex flex-col justify-end">
-                  <Badge 
-                    className="inline-flex items-center gap-1.5 bg-[#22C55E] text-white text-xs font-semibold px-3 py-1 rounded-full w-fit mb-2"
-                  >
-                    <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+                <div className="absolute inset-0 video-overlay p-6 flex flex-col justify-end">
+                  <span className="badge-live mb-3">
                     NA ŻYWO
-                  </Badge>
-                  <h2 className="text-white text-2xl md:text-3xl font-bold leading-tight">
+                  </span>
+                  <h2 className="text-white text-fluid-h2 font-bold leading-tight">
                     {featuredContent[featuredIndex].title}
                   </h2>
-                  <p className="text-white/90 text-sm font-normal leading-relaxed line-clamp-2 mt-2">
+                  <p className="text-white/90 text-base font-normal leading-relaxed line-clamp-2 mt-3">
                     {featuredContent[featuredIndex].description}
                   </p>
-                  <div className="flex items-center gap-1 text-white/80 text-xs mt-3">
-                    <Clock className="h-3 w-3" />
+                  <div className="flex items-center gap-2 text-white/80 text-sm mt-4">
+                    <Clock className="h-4 w-4" />
                     <span>15 minut temu</span>
                   </div>
                 </div>
@@ -95,74 +85,95 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right Column - Video & News Cards */}
+          {/* Right Column - Video & Stats Panel */}
           <div className="space-y-6">
-            {/* Video Card */}
-            <div className="relative group overflow-hidden rounded-lg border border-[#E5E5E5] shadow-sm hover:shadow-md hover:border-[#D4D4D4] transition-all duration-200">
-              <div className="aspect-video bg-[#171717] flex items-center justify-center">
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                  <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-                    <Play className="h-5 w-5 text-[#171717] ml-0.5" />
+            {/* Video Card with Glassmorphism */}
+            <div className="relative group overflow-hidden rounded-[20px] shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div className="aspect-video bg-[#0F172A] flex items-center justify-center">
+                {/* Glassmorphism overlay */}
+                <div className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center">
+                  <div className="w-16 h-16 bg-white/90 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_0_8px_rgba(255,255,255,0.1)] group-hover:shadow-[0_0_0_12px_rgba(255,255,255,0.15)]">
+                    <Play className="h-7 w-7 text-[#0F172A] ml-1" />
                   </div>
                 </div>
                 {/* Duration Badge */}
-                <Badge className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                <span className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-lg">
                   12:34
-                </Badge>
+                </span>
               </div>
             </div>
 
-            {/* Daily Stats Card */}
-            <Card className="border border-[#E5E5E5] rounded-lg">
-              <CardContent className="p-4">
-                <h3 className="text-[#171717] text-lg font-semibold mb-4">Dzisiaj</h3>
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3">
-                    <div 
-                      className="w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5"
-                      style={{ backgroundColor: '#22C55E' }}
-                    >
-                      <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+            {/* Stats Panel 2026 */}
+            <div className="stats-panel-2026 shadow-xl">
+              <h3 className="text-white text-xl font-semibold mb-6">Dzisiaj</h3>
+              <div className="space-y-5">
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#16A34A] to-[#15803D] flex items-center justify-center shrink-0 shadow-lg">
+                    <FileText className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#86EFAC] mb-1">
+                      Artykuły
                     </div>
-                    <div>
-                      <div 
-                        className="text-xs font-medium uppercase tracking-wide"
-                        style={{ color: '#22C55E' }}
-                      >
-                        NA ŻYWO
-                      </div>
-                      <div className="text-[#171717] text-3xl font-bold">
-                        {dailyStats.articles}
-                      </div>
-                      <div className="text-[#A3A3A3] text-xs">
-                        artykułów
-                      </div>
+                    <div className="stat-number-2026 tabular-nums">
+                      {dailyStats.articles}
+                    </div>
+                    <div className="text-[#94A3B8] text-sm mt-1">
+                      nowych publikacji
                     </div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] flex items-center justify-center shrink-0 shadow-lg">
+                    <TrendingUp className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#7DD3FC] mb-1">
+                      Raporty AI
+                    </div>
+                    <div className="stat-number-2026 tabular-nums">
+                      {dailyStats.reports}
+                    </div>
+                    <div className="text-[#94A3B8] text-sm mt-1">
+                      analizy z gotowymi wnioskami
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center shrink-0 shadow-lg">
+                    <Activity className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#FCD34D] mb-1">
+                      Przypadki
+                    </div>
+                    <div className="stat-number-2026 tabular-nums">
+                      {dailyStats.cases}
+                    </div>
+                    <div className="text-[#94A3B8] text-sm mt-1">
+                      nowych przypadków klinicznych
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Category Navigation Bar */}
-        <div className="mt-8 bg-white border-b border-[#E5E5E5]">
-          <div className="overflow-x-auto scrollbar-hide">
-            <div className="flex gap-2">
-              {specializations.slice(0, 8).map((spec) => (
-                <Link
-                  key={spec.id}
-                  to={`/specialization/${spec.id}`}
-                  className={`text-sm font-medium px-4 py-2 border-b-2 transition-colors duration-200 ${
-                    spec.id === 'onkologia'
-                      ? 'border-[#E63946] text-[#171717]'
-                      : 'border-transparent text-[#525252] hover:text-[#E63946]'
-                  }`}
-                >
-                  {spec.namePL}
-                </Link>
-              ))}
-            </div>
+        {/* Category Navigation Bar 2026 */}
+        <div className="mt-8">
+          <div className="tabs-container-2026">
+            {specializations.slice(0, 10).map((spec, index) => (
+              <Link
+                key={spec.id}
+                to={`/specialization/${spec.id}`}
+                className={`tab-2026 ${spec.id === 'onkologia' ? 'active' : ''} stagger-${(index % 8) + 1}`}
+              >
+                {spec.namePL}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

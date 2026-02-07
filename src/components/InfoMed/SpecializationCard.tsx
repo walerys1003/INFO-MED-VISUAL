@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import { Specialization } from '@/types';
@@ -21,76 +20,60 @@ const SpecializationCard = ({ specialization, onToggleSubscription }: Specializa
     onToggleSubscription?.(specialization.id);
   };
 
-  const getCategoryStyle = () => {
-    // Use the hex color from specialization.colors.primary for onkologia
-    // For others, use neutral colors
-    if (specialization.id === 'onkologia') {
-      return {
-        backgroundColor: specialization.colors.primary,
-        color: '#FFFFFF',
-        border: 'none'
-      };
-    }
-    
-    // Different style for subscribed specializations
-    if (isSubscribed) {
-      return {
-        backgroundColor: '#F5F5F5',
-        color: '#404040',
-        border: '1px solid #E5E5E5'
-      };
-    }
-    
-    return {
-      backgroundColor: '#FAFAFA',
-      color: '#737373',
-      border: '1px solid #E5E5E5'
-    };
-  };
+  const specialtyColor = specialization.colors.primary;
+  const specialtyColorLight = '#FFF1F2';
 
   return (
-    <Link to={`/specialization/${specialization.id}`} className="group block">
-      <Card className="h-full border border-[#E5E5E5] rounded-lg shadow-sm hover:shadow-md hover:border-[#D4D4D4] transition-all duration-200 overflow-hidden">
-        <CardContent className="p-4">
+    <Link 
+      to={`/specialization/${specialization.id}`} 
+      className="group block"
+      style={{ '--specialty-color': specialtyColor, '--specialty-color-light': specialtyColorLight } as React.CSSProperties}
+    >
+      <Card className="card-2026 h-full shadow-sm hover:shadow-xl">
+        <CardContent className="p-6">
           {/* Category Badge */}
-          <Badge 
-            className="text-xs font-medium uppercase tracking-wide mb-2 px-2.5 py-1 rounded-md"
-            style={getCategoryStyle()}
-          >
-            {specialization.namePL.toUpperCase()}
-          </Badge>
+          <span className="badge-specialty mb-4" style={{ '--color': specialtyColor, '--color-dark': '#881337' } as React.CSSProperties}>
+            {specialization.namePL}
+          </span>
 
           {/* Title */}
-          <h3 className="text-lg font-semibold text-[#171717] leading-tight line-clamp-2 mb-2">
+          <h3 className="text-xl font-semibold text-[#0F172A] leading-tight mb-2">
             {specialization.namePL}
           </h3>
 
           {/* Stats */}
-          <div className="flex items-center gap-2 text-xs text-[#A3A3A3] mb-3">
-            <span>{specialization.stats.articles} artykułów</span>
-            <span>•</span>
-            <span>{specialization.stats.reports} raportów</span>
-            <span>•</span>
-            <span>{specialization.stats.cases} przypadków</span>
+          <div className="flex flex-wrap gap-4 text-sm text-[#64748B] mb-5">
+            <div className="flex items-center gap-1.5">
+              <span className="font-semibold text-[#0F172A]">{specialization.stats.articles}</span>
+              <span>artykułów</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="font-semibold text-[#0F172A]">{specialization.stats.reports}</span>
+              <span>raportów</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="font-semibold text-[#0F172A]">{specialization.stats.cases}</span>
+              <span>przypadków</span>
+            </div>
           </div>
 
           {/* Subscription Toggle & Button */}
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between pt-4 border-t border-[#F1F5F9]">
             <div
-              className="flex items-center gap-2 cursor-pointer"
+              className="flex items-center gap-2.5 cursor-pointer group/toggle"
               onClick={handleToggleSubscription}
             >
-              <Switch checked={isSubscribed} />
-              <span className="text-sm text-[#525252]">
+              <Switch checked={isSubscribed} className="data-[state=checked]:bg-[#E11D48]" />
+              <span className="text-sm font-medium text-[#475569] group-hover/toggle:text-[#0F172A] transition-colors">
                 {isSubscribed ? 'Zasubskrybowane' : 'Subskrybuj'}
               </span>
             </div>
             <Button
               variant="ghost"
-              className="text-[#525252] hover:text-[#E63946] hover:bg-[#FAFAFA] font-medium px-3 py-2 rounded-md transition-colors duration-200"
+              className="text-[#475569] hover:text-[#E11D48] hover:bg-[#FFF1F2] font-medium px-4 py-2 rounded-lg transition-all duration-200 group/btn"
             >
               Wejdź do kanału
-              <ArrowRight className="ml-1 h-4 w-4" />
+              <ArrowRight className="ml-1.5 h-4 w-4 arrow-icon-anim" />
             </Button>
           </div>
         </CardContent>
