@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import { CheckCircle, XCircle, ArrowRight, Lightbulb, Trophy, RotateCcw } from 'lucide-react';
+import { CheckCircle, XCircle, ArrowRight, Trophy, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { ClinicalCase, Question } from '@/types';
+import { ClinicalCase, Question, QuizState } from '@/types';
 
 interface QuizInterfaceProps {
   caseData: ClinicalCase;
-  onComplete: (score: number, total: number) => void;
+  onComplete: (results: QuizState) => void;
   onCancel: () => void;
 }
 
@@ -40,20 +40,21 @@ const QuizInterface = ({ caseData, onComplete, onCancel }: QuizInterfaceProps) =
       setSelectedAnswer(null);
       setShowFeedback(false);
     } else {
-      const correctAnswers = answers.filter((a, i) => 
-        a === caseData.questions[i].correctAnswer
-      ).length + (selectedAnswer === currentQuestion.correctAnswer ? 1 : 0);
-      
-      const totalPoints = caseData.questions.reduce((sum, q) => sum + q.points, 0);
-      const earnedPoints = caseData.questions.reduce((sum, q, i) => {
-        const isCorrect = i === caseData.questions.length - 1 
-          ? selectedAnswer === q.correctAnswer
-          : answers[i] === q.correctAnswer;
-        return sum + (isCorrect ? q.points : 0);
-      }, 0);
-
       setIsCompleted(true);
-      onComplete(earnedPoints, totalPoints);
+      onComplete({
+        currentQuestion: caseData.questions.length,
+        answers: [...answers, selectedAnswer],
+        score: answers.reduce((sum, answer, index) => {
+          const isLast = index === caseData.questions.length - 1;
+          if (isLast) {
+            return sum + (selectedAnswer === caseData.questions[index].correctAnswer ? caseData.questions[index].points : 0);
+          }
+          return sum + (answer === caseData.questions[index].correctAnswer ? caseData.questions[index].points : 0);
+        }, 0),
+        isComplete: true,
+        startTime: Date.now() - (caseData.questions.length * 60000),
+        endTime: Date.now()
+      });
     }
   };
 
@@ -70,6 +71,7 @@ const QuizInterface = ({ caseData, onComplete, onCancel }: QuizInterfaceProps) =
       a === caseData.questions[i].correctAnswer
     ).length + (selectedAnswer === currentQuestion.correctAnswer ? 1 : 0);
     
+    const totalPoints = caseData.questions.reduce((sum, q) => sum + q.points, 0);
     const score = Math.round((correctCount / caseData.questions.length) * 100);
 
     return (

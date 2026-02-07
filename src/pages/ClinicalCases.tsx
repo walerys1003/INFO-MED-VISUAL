@@ -51,7 +51,7 @@ const ClinicalCases = () => {
                 </Badge>
               )}
             </div>
-            <QuizInterface clinicalCase={activeCase} onComplete={handleCompleteQuiz} />
+            <QuizInterface caseData={activeCase} onComplete={handleCompleteQuiz} onCancel={() => setActiveCase(null)} />
           </div>
         </main>
       </div>
