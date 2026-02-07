@@ -1,175 +1,253 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Play, Clock, FileText, TrendingUp, Activity } from 'lucide-react';
+import { Play, Clock, ArrowRight, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { specializations } from '@/data/specializations';
 
 const Hero = () => {
-  const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState('aktualnosci');
 
-  const featuredContent = [
-    {
-      id: 1,
-      title: 'Nowe wytyczne w leczeniu niewydolności serca - przegląd 2024',
-      category: 'Kardiologia',
-      tag: 'AKTUALIZACJA',
-      description: 'Europejskie Towarzystwo Kardiologiczne prezentuje nowe rekomendacje dotyczące diagnostyki i leczenia niewydolności serca z uwzględnieniem najnowszych badań klinicznych.',
-      gradient: 'from-[#DC2626] to-[#B91C1C]'
-    },
-    {
-      id: 2,
-      title: 'Terapie celowane w leczeniu raka płuca',
-      category: 'Onkologia',
-      tag: 'NOWOŚĆ',
-      description: 'Przegląd najnowszych terapii celowanych w leczeniu niedrobnokomórkowego raka płuca, w tym inhibitory EGFR, ALK, ROS1 i nowe cząsteczki.',
-      gradient: 'from-[#E11D48] to-[#BE123C]'
-    },
-    {
-      id: 3,
-      title: 'Immunoterapia w chorobach autoimmunologicznych',
-      category: 'Reumatologia',
-      tag: 'PRZEŁOM',
-      description: 'Systematyczny przegląd badań oceniających skuteczność terapii biologicznych w reumatoidalnym zapaleniu stawów i innych chorobach autoimmunologicznych.',
-      gradient: 'from-[#7C3AED] to-[#6366F1]'
-    }
+  const featuredStory = {
+    id: 1,
+    title: 'Nowe wytyczne w leczeniu niewydolności serca - przegląd 2024',
+    category: 'KARDIOLOGIA',
+    categoryColor: 'bg-red-600 text-white',
+    summary: 'Europejskie Towarzystwo Kardiologiczne prezentuje nowe rekomendacje dotyczące diagnostyki i leczenia niewydolności serca z uwzględnieniem najnowszych badań klinicznych.',
+    author: 'Prof. Jan Kowalski',
+    time: '15 minut temu',
+    readTime: '8 min',
+    imageUrl: '',
+    isLive: true,
+    evidenceLevel: 'A'
+  };
+
+  const videoContent = {
+    title: 'Webinar: Nowe terapie biologiczne',
+    category: 'REUMATOLOGIA',
+    categoryColor: 'bg-slate-100 text-slate-700 border border-slate-200',
+    duration: '12:34',
+    viewers: '1.2k',
+    time: 'Dzisiaj, 14:00'
+  };
+
+  const newsItems = [
+    { id: 1, title: 'Przełom w leczeniu raka płuca - nowe inhibitory', category: 'ONKOLOGIA', time: '2h' },
+    { id: 2, title: 'Imunoterapia w chorobach autoimmunologicznych', category: 'REUMATOLOGIA', time: '4h' },
+    { id: 3, title: 'Nowe wytyczne cukrzycy typu 2', category: 'DIABETOLOGIA', time: '5h' },
+    { id: 4, title: 'Badania nad leczeniem choroby Alzheimera', category: 'NEUROLOGIA', time: '6h' },
+    { id: 5, title: 'Zaawansowane techniki operacyjne', category: 'ANESTEZJOLOGIA', time: '8h' }
   ];
 
-  const dailyStats = {
-    articles: 2456,
-    reports: 387,
-    cases: 156
+  const dailyStats = [
+    { label: 'Artykuły', value: '2456', icon: '📄', color: 'text-green-600' },
+    { label: 'Raporty AI', value: '387', icon: '📊', color: 'text-sky-500' },
+    { label: 'Przypadki', value: '156', icon: '🏥', color: 'text-amber-500' }
+  ];
+
+  const getCategoryColor = (category: string) => {
+    const colors: Record<string, string> = {
+      'ONKOLOGIA': 'bg-red-600 text-white',
+      'KARDIOLOGIA': 'bg-red-600 text-white',
+      'NEUROLOGIA': 'bg-slate-100 text-slate-700 border border-slate-200',
+      'DIABETOLOGIA': 'bg-sky-100 text-sky-700',
+      'PSYCHIATRIA': 'bg-purple-100 text-purple-700',
+      'ANESTEZJOLOGIA': 'bg-amber-100 text-amber-700',
+      'REUMATOLOGIA': 'bg-slate-100 text-slate-700 border border-slate-200',
+      'PULMONOLOGIA': 'bg-sky-100 text-sky-700'
+    };
+    return colors[category] || 'bg-slate-100 text-slate-700';
   };
 
   return (
-    <section className="hero-gradient py-8">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Hero Grid - 3 Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Featured Story - Left Column */}
+          
+          {/* Column 1-2: Featured Story (span 2) */}
           <div className="lg:col-span-2">
-            <div className="group relative overflow-hidden rounded-[24px] shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-              <div 
-                className={`relative aspect-video bg-gradient-to-br ${featuredContent[featuredIndex].gradient}`}
-              >
-                {/* Category Tag */}
-                <div className="absolute top-6 left-6">
-                  <span className="badge-specialty" style={{ '--color': '#E11D48', '--color-dark': '#BE123C' } as React.CSSProperties}>
-                    {featuredContent[featuredIndex].tag}
-                  </span>
-                </div>
-                
-                {/* Play Button 2026 */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="play-button-2026">
-                    <Play className="h-8 w-8 text-white ml-1" fill="white" />
+            <Card className="overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+                {/* Image/Video Area */}
+                <div className="relative aspect-video bg-gradient-to-br from-slate-900 to-slate-800 overflow-hidden">
+                  {/* Mesh Gradient Overlay */}
+                  <div className="absolute inset-0">
+                    <div className="absolute inset-0 bg-gradient-to-br from-red-600/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" />
+                  </div>
+                  
+                  {/* Play Button */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-200 cursor-pointer">
+                      <Play className="w-7 h-7 text-slate-900 ml-1 fill-slate-900" />
+                    </div>
+                  </div>
+                  
+                  {/* Live Badge */}
+                  {featuredStory.isLive && (
+                    <div className="absolute top-4 left-4">
+                      <Badge className="bg-green-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+                        NA ŻYWO
+                      </Badge>
+                    </div>
+                  )}
+
+                  {/* Evidence Level */}
+                  <div className="absolute top-4 right-4">
+                    <div className="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded">
+                      Poziom {featuredStory.evidenceLevel}
+                    </div>
                   </div>
                 </div>
 
-                {/* Image Overlay */}
-                <div className="absolute inset-0 video-overlay p-6 flex flex-col justify-end">
-                  <span className="badge-live mb-3">
-                    NA ŻYWO
-                  </span>
-                  <h2 className="text-white text-fluid-h2 font-bold leading-tight">
-                    {featuredContent[featuredIndex].title}
+                {/* Content Area */}
+                <div className="p-6 flex flex-col">
+                  <Badge className={`text-xs font-semibold uppercase tracking-wide mb-3 w-fit ${featuredStory.categoryColor}`}>
+                    {featuredStory.category}
+                  </Badge>
+                  
+                  <h2 className="text-3xl font-bold text-slate-900 leading-tight mb-3">
+                    {featuredStory.title}
                   </h2>
-                  <p className="text-white/90 text-base font-normal leading-relaxed line-clamp-2 mt-3">
-                    {featuredContent[featuredIndex].description}
+                  
+                  <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-3">
+                    {featuredStory.summary}
                   </p>
-                  <div className="flex items-center gap-2 text-white/80 text-sm mt-4">
-                    <Clock className="h-4 w-4" />
-                    <span>15 minut temu</span>
+                  
+                  <div className="mt-auto flex items-center justify-between">
+                    <div className="flex items-center gap-4 text-xs text-slate-400">
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center text-white text-xs font-bold">
+                          JK
+                        </div>
+                        <span className="text-slate-600 font-medium">{featuredStory.author}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5" />
+                        <span>{featuredStory.readTime}</span>
+                      </div>
+                      <span>{featuredStory.time}</span>
+                    </div>
+                    
+                    <Button className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded-md text-sm transition-colors duration-150">
+                      Czytaj
+                      <ArrowRight className="ml-1.5 h-4 w-4" />
+                    </Button>
                   </div>
                 </div>
               </div>
-            </div>
+            </Card>
           </div>
 
-          {/* Right Column - Video & Stats Panel */}
-          <div className="space-y-6">
-            {/* Video Card with Glassmorphism */}
-            <div className="relative group overflow-hidden rounded-[20px] shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <div className="aspect-video bg-[#0F172A] flex items-center justify-center">
-                {/* Glassmorphism overlay */}
-                <div className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center">
-                  <div className="w-16 h-16 bg-white/90 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_0_8px_rgba(255,255,255,0.1)] group-hover:shadow-[0_0_0_12px_rgba(255,255,255,0.15)]">
-                    <Play className="h-7 w-7 text-[#0F172A] ml-1" />
+          {/* Column 3: Video + News List */}
+          <div className="space-y-4">
+            
+            {/* Video Card */}
+            <Card className="overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200">
+              <div className="relative aspect-video bg-slate-900 overflow-hidden">
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-sky-900/30 to-slate-900" />
+                
+                {/* Play Button */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-14 h-14 bg-white/90 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-200 cursor-pointer">
+                    <Play className="w-6 h-6 text-slate-900 ml-1 fill-slate-900" />
                   </div>
                 </div>
+                
                 {/* Duration Badge */}
-                <span className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-lg">
-                  12:34
-                </span>
+                <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
+                  {videoContent.duration}
+                </div>
+                
+                {/* Category Badge */}
+                <Badge className={`absolute top-2 left-2 text-xs font-semibold ${videoContent.categoryColor}`}>
+                  {videoContent.category}
+                </Badge>
               </div>
-            </div>
-
-            {/* Stats Panel 2026 */}
-            <div className="stats-panel-2026 shadow-xl">
-              <h3 className="text-white text-xl font-semibold mb-6">Dzisiaj</h3>
-              <div className="space-y-5">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#16A34A] to-[#15803D] flex items-center justify-center shrink-0 shadow-lg">
-                    <FileText className="h-5 w-5 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#86EFAC] mb-1">
-                      Artykuły
-                    </div>
-                    <div className="stat-number-2026 tabular-nums">
-                      {dailyStats.articles}
-                    </div>
-                    <div className="text-[#94A3B8] text-sm mt-1">
-                      nowych publikacji
-                    </div>
-                  </div>
+              
+              <CardContent className="p-4">
+                <h3 className="text-base font-semibold text-slate-900 leading-tight mb-2">
+                  {videoContent.title}
+                </h3>
+                <div className="flex items-center justify-between text-xs text-slate-500">
+                  <span>{videoContent.time}</span>
+                  <span>👁 {videoContent.viewers}</span>
                 </div>
+              </CardContent>
+            </Card>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] flex items-center justify-center shrink-0 shadow-lg">
-                    <TrendingUp className="h-5 w-5 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#7DD3FC] mb-1">
-                      Raporty AI
+            {/* Daily Stats */}
+            <Card className="bg-slate-50 border-slate-200">
+              <CardContent className="p-4">
+                <h3 className="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-4">
+                  Dzisiaj
+                </h3>
+                <div className="space-y-3">
+                  {dailyStats.map((stat, index) => (
+                    <div key={index} className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-lg">{stat.icon}</span>
+                        <span className="text-sm text-slate-600">{stat.label}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <TrendingUp className={`w-4 h-4 ${stat.color}`} />
+                        <span className={`text-2xl font-bold ${stat.color}`}>{stat.value}</span>
+                      </div>
                     </div>
-                    <div className="stat-number-2026 tabular-nums">
-                      {dailyStats.reports}
-                    </div>
-                    <div className="text-[#94A3B8] text-sm mt-1">
-                      analizy z gotowymi wnioskami
-                    </div>
-                  </div>
+                  ))}
                 </div>
+              </CardContent>
+            </Card>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center shrink-0 shadow-lg">
-                    <Activity className="h-5 w-5 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#FCD34D] mb-1">
-                      Przypadki
+            {/* News List */}
+            <Card className="bg-white border-slate-200">
+              <CardContent className="p-4">
+                <h3 className="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-3">
+                  Najnowsze
+                </h3>
+                <div className="space-y-0">
+                  {newsItems.map((item, index) => (
+                    <div 
+                      key={item.id}
+                      className={`flex items-start gap-3 ${index < newsItems.length - 1 ? 'pb-3 border-b border-slate-100' : ''}`}
+                    >
+                      <span className="text-lg font-bold text-slate-300 w-6 flex-shrink-0">
+                        {index + 1}
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <Badge className={`text-[10px] font-semibold uppercase tracking-wide mb-1 ${getCategoryColor(item.category)}`}>
+                          {item.category}
+                        </Badge>
+                        <h4 className="text-sm font-medium text-slate-900 leading-snug hover:text-red-600 cursor-pointer transition-colors">
+                          {item.title}
+                        </h4>
+                        <span className="text-xs text-slate-400">{item.time}</span>
+                      </div>
                     </div>
-                    <div className="stat-number-2026 tabular-nums">
-                      {dailyStats.cases}
-                    </div>
-                    <div className="text-[#94A3B8] text-sm mt-1">
-                      nowych przypadków klinicznych
-                    </div>
-                  </div>
+                  ))}
                 </div>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
 
-        {/* Category Navigation Bar 2026 */}
+        {/* Category Navigation Bar */}
         <div className="mt-8">
-          <div className="tabs-container-2026">
-            {specializations.slice(0, 10).map((spec, index) => (
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-2">
+            {specializations.slice(0, 12).map((spec) => (
               <Link
                 key={spec.id}
                 to={`/specialization/${spec.id}`}
-                className={`tab-2026 ${spec.id === 'onkologia' ? 'active' : ''} stagger-${(index % 8) + 1}`}
+                className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-150 ${
+                  activeTab === spec.id.toLowerCase()
+                    ? 'bg-red-600 text-white'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-red-600'
+                }`}
+                onClick={() => setActiveTab(spec.id.toLowerCase())}
               >
                 {spec.namePL}
               </Link>
