@@ -112,12 +112,11 @@ const AIInsights = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {featuredReports.map((report) => {
-              const spec = specializations.find(s => s.id === report.specializationId);
               return (
                 <ContentCard
                   key={report.id}
                   content={report}
-                  specialization={spec}
+                  showSpecialization={true}
                 />
               );
             })}
@@ -139,12 +138,11 @@ const AIInsights = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {allReports.map((report) => {
-              const spec = specializations.find(s => s.id === report.specializationId);
               return (
                 <ContentCard
                   key={report.id}
                   content={report}
-                  specialization={spec}
+                  showSpecialization={true}
                 />
               );
             })}

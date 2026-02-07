@@ -165,7 +165,7 @@ const Specialization = () => {
                   <ContentCard
                     key={content.id}
                     content={content}
-                    specialization={specialization}
+                    showSpecialization={true}
                   />
                 ))}
               </div>
@@ -184,7 +184,7 @@ const Specialization = () => {
                   <ContentCard
                     key={content.id}
                     content={content}
-                    specialization={specialization}
+                    showSpecialization={true}
                   />
                 ))}
               </div>
@@ -203,7 +203,7 @@ const Specialization = () => {
                   <ContentCard
                     key={content.id}
                     content={content}
-                    specialization={specialization}
+                    showSpecialization={true}
                   />
                 ))}
               </div>
